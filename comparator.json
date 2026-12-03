@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow371011.kubiliusTV_eq_sup_event",
+    "Mathoverflow371011.kubiliusLaw_marginal",
+    "Mathoverflow371011.LocalSieveModel.sieveTV_le_explicit",
+    "Mathoverflow371011.kubiliusTV_le_explicit",
+    "Mathoverflow371011.LocalSieveModel.sieveTV_le_tenenbaum_uniform",
+    "Mathoverflow371011.kubiliusTV_le_tenenbaum_uniform",
+    "Mathoverflow371011.kubiliusTV_le_exp_uKappa",
+    "Mathoverflow371011.kubiliusTV_le_exp_kappa_mul_exp_u",
+    "Mathoverflow371011.kubiliusTV_le_superexp_uKappa",
+    "Mathoverflow371011.kubiliusTV_le_fixed_kappa_tenenbaum",
+    "Mathoverflow371011.mathoverflow_371011",
+    "Mathoverflow371011.kubiliusTV_ge_one_sub_subcritical",
+    "Mathoverflow371011.exp_kappa_prefactor_sharp",
+    "Mathoverflow371011.not_uniform_exp_u",
+    "Mathoverflow371011.kubiliusTV_ge_tenenbaum_lower",
+    "Mathoverflow371011.kubiliusTV_odd_ge_inv"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

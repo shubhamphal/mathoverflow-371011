@@ -1,0 +1,173 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Total Variation Asymptotics and Phase Transition for the Kubilius Model in Higher Sieve Dimension (MathOverflow 371011)"
+  description: >-
+    Unconditional, elementary, dimension-uniform Lean 4 resolution of
+    MathOverflow question 371011 (H. A. Helfgott, September 6, 2020) on the
+    total variation distance between the empirical joint distribution of
+    prime-modulus congruence indicators (1_{n = a_i (mod p)})_{p <= y, i <= kappa}
+    for uniform n in {1, ..., floor(x)} and the higher-dimensional Kubilius
+    product model over all primes p <= y (including small and full primes
+    p <= 2*kappa and duplicate shifts), with companion AMS LaTeX paper in
+    paper/mathoverflow_371011.tex. Establishes (1) the kappa-uniform
+    Tenenbaum-sharp upper bound (u_kappa / A)^(-(1 - eps) u) + x^(-1 + eps)
+    and explicit bound 5 * (u_kappa / 11000)^(-u / 10) + x^(-1 / 4) for
+    arbitrary kappa-dimensional local residue-partition models, (2) affirmative
+    resolutions of the kappa-uniform O(exp(-c u_kappa)) and
+    O(u_kappa^(-c u_kappa) + x^(-c)) bounds, the (log y)^kappa-free
+    exp(3300 kappa) * (exp(-u / 10) + x^(-1 / 10)) bound, and the fixed-kappa
+    Tenenbaum bound, (3) the sharp subcritical phase transition at u_kappa = 1,
+    exp(Omega(kappa)) prefactor lower bound, and refutation of a kappa-uniform
+    O(exp(-c u) + x^(-c)) bound, and (4) matching supercritical
+    (B u_kappa)^(-(1 + eps) u) and odd-x 1 / (2 (2 m + 1)) lower bounds.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.NT", "math.PR"]
+  msc2020: ["11K65", "11N36", "11N25", "60C05"]
+
+sources:
+  - title: "Total Variation Asymptotics and Phase Transition for the Kubilius Model in Higher Sieve Dimension"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_371011.tex"
+    relationship: "other"
+    note: "Complete, self-contained unconditional resolution of MathOverflow question 371011 together with the all-kappa-uniform Tenenbaum-sharp upper and lower bounds for general local residue-partition sieve models and the sharp u_kappa = 1 phase transition, accompanied by paper/mathoverflow_371011.tex and paper/mathoverflow_371011.pdf."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Kubilius model in higher sieve dimension?"
+    contributors:
+      - name: "Harald Andres Helfgott"
+        role: "problem-proposer"
+    id: "https://mathoverflow.net/questions/371011"
+    type: "web post"
+    location: "https://mathoverflow.net/questions/371011"
+    relationship: "background"
+    note: "Original MathOverflow question 371011 posed by H. A. Helfgott (https://mathoverflow.net/users/398/h-a-helfgott) on September 6, 2020, asking whether the total variation distance for the kappa-dimensional Kubilius model of congruence indicators (1_{n = a_i (mod p)})_{p <= y, 1 <= i <= kappa} can be bounded by O(exp(-c u_kappa)), by O(u_kappa^(-c u_kappa) + x^(-c)), or by O(exp(-c u) + x^(-c)) without the (log y)^kappa factor from a naive Brun fundamental lemma bound."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+
+environment:
+  language: "lean4"
+  language_version: "leanprover/lean4:v4.35.0-rc2"
+  build_command: "lake build"
+  dependencies:
+    - name: "mathlib"
+      url: "https://github.com/leanprover-community/mathlib4"
+      version: "v4.35.0-rc2"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system developing and formalizing the elementary Legendre-Mertens bounds, exact small-prime Chinese remainder absorption, adaptive dyadic-slice Brun-Hooley lower-bound sieve, smooth-divisor Rankin remainder, subcritical Chebyshev concentration, and supercritical elementary symmetric polynomial lower bound in Mathoverflow371011.lean, and executing independent referee and comparator verification and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 2 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 371011 (H. A. Helfgott, 2020); formalized in a single 7,029-line module over 7 selective elementary non-deprecated Mathlib imports without sorry, custom axioms, computational reflection, or heartbeat overrides."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents discovered and formalized the proof in Mathoverflow371011.lean and authored paper/mathoverflow_371011.tex."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and official comparator against a 230-line pure-Mathlib Challenge.lean across all sixteen exported theorems (zero sorry, zero computational reflection, zero heartbeat overrides, strictly standard axioms propext, Classical.choice, Quot.sound), verbatim statement-fidelity and non-vacuity audit against MathOverflow question 371011, independent exact rational verification of all nine total variation entries in Table 1, and programmatic declaration and line-number alignment check against paper/mathoverflow_371011.tex."
+
+alignment:
+  namespace: "Mathoverflow371011"
+  statements:
+    - source: "Lemma 3.1 (paper/mathoverflow_371011.tex); variational event characterization of kubiliusTV"
+      lean: "Mathoverflow371011.kubiliusTV_eq_sup_event"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Proves for x >= 1 that kubiliusTV x y a is the maximum of |P(E) - Q(E)| over all events E in SieveOutcome y kappa."
+    - source: "Section 3, eq. (3.1) (paper/mathoverflow_371011.tex); exact Bernoulli(1/p) marginals of kubiliusLaw"
+      lean: "Mathoverflow371011.kubiliusLaw_marginal"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Proves that every coordinate (p, i) of kubiliusLaw y a has marginal probability 1 / p."
+    - source: "Theorem 1.3(1) (paper/mathoverflow_371011.tex); explicit kappa-uniform bound for general LocalSieveModel"
+      lean: "Mathoverflow371011.LocalSieveModel.sieveTV_le_explicit"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Proves M.sieveTV x <= 5 * (u_kappa / 11000)^(-u / 10) + x^(-1 / 4) for all kappa >= 1, 2 <= y <= x, and u_kappa >= 12000."
+    - source: "Theorem 1.3(1) (paper/mathoverflow_371011.tex); explicit kappa-uniform bound for kubiliusTV"
+      lean: "Mathoverflow371011.kubiliusTV_le_explicit"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Specializes LocalSieveModel.sieveTV_le_explicit to kubiliusTV x y a over all integer shift tuples a : Fin kappa -> Int."
+    - source: "Theorem 1.2 (paper/mathoverflow_371011.tex); kappa-uniform Tenenbaum-sharp bound for general LocalSieveModel"
+      lean: "Mathoverflow371011.LocalSieveModel.sieveTV_le_tenenbaum_uniform"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Proves for every eps in (0, 1) the existence of A >= 1 independent of kappa, M, x, y such that M.sieveTV x <= (u_kappa / A)^(-(1 - eps) u) + x^(-1 + eps) for u_kappa >= A."
+    - source: "Theorem 1.2 (paper/mathoverflow_371011.tex); kappa-uniform Tenenbaum-sharp upper bound for kubiliusTV"
+      lean: "Mathoverflow371011.kubiliusTV_le_tenenbaum_uniform"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Proves for every eps in (0, 1) the existence of A >= 1 independent of kappa, a, x, y such that kubiliusTV x y a <= (u_kappa / A)^(-(1 - eps) u) + x^(-1 + eps) for all 2 <= y <= x with u_kappa >= A."
+    - source: "Theorem 1.3(2) (paper/mathoverflow_371011.tex); explicit kappa-uniform O(exp(-c u_kappa)) bound (H1)"
+      lean: "Mathoverflow371011.kubiliusTV_le_exp_uKappa"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Proves kubiliusTV x y a <= exp(3300) * exp(-u_kappa / 10) for all kappa >= 1, a, and 2 <= y <= x."
+    - source: "Theorem 1.3(4) (paper/mathoverflow_371011.tex); explicit (log y)^kappa-free exp(3300 kappa) * (exp(-u / 10) + x^(-1 / 10)) bound"
+      lean: "Mathoverflow371011.kubiliusTV_le_exp_kappa_mul_exp_u"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Eliminates the spurious (log y)^kappa factor with optimal exp(Theta(kappa)) dimensional prefactor across all kappa >= 1, a, and 2 <= y <= x."
+    - source: "Theorem 1.3(3) (paper/mathoverflow_371011.tex); unconditional kappa-uniform O(u_kappa^(-c u_kappa) + x^(-c)) bound (H2)"
+      lean: "Mathoverflow371011.kubiliusTV_le_superexp_uKappa"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Proves kubiliusTV x y a <= C * (u_kappa^(-(1 / 20) u_kappa) + x^(-1 / 20)) for an absolute C > 0 across all kappa >= 1, a, and 2 <= y <= x."
+    - source: "Theorem 1.3(5) (paper/mathoverflow_371011.tex); fixed-kappa Tenenbaum asymptotic bound"
+      lean: "Mathoverflow371011.kubiliusTV_le_fixed_kappa_tenenbaum"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Proves kubiliusTV x y a = O_{kappa, eps}(u^(-(1 - eps) u) + x^(-1 + eps)) uniformly in a and 2 <= y <= x."
+    - source: "Theorem 1.3(2)-(4) (paper/mathoverflow_371011.tex); affirmative resolution of MathOverflow question 371011 (H. A. Helfgott, 2020)"
+      lean: "Mathoverflow371011.mathoverflow_371011"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Unconditional conjunction of the kappa-uniform O(exp(-c u_kappa)) bound, the kappa-uniform O(u_kappa^(-c u_kappa) + x^(-c)) bound, and the fixed-kappa O_kappa(exp(-c u) + x^(-c)) bound."
+    - source: "Theorem 1.4(1) (paper/mathoverflow_371011.tex); sharp subcritical collapse to 1 for u_kappa <= 1 - eta"
+      lean: "Mathoverflow371011.kubiliusTV_ge_one_sub_subcritical"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Proves kubiliusTV x y (0, ..., kappa - 1) >= 1 - 15 / (eta^2 kappa) - y^(-eta kappa / 4) whenever u_kappa <= 1 - eta and y >= max(exp(48 / eta), (2 kappa)^(4 / eta))."
+    - source: "Theorem 1.4(2) (paper/mathoverflow_371011.tex); sharp exp(Omega(kappa)) lower bound on the dimensional prefactor in (H3)"
+      lean: "Mathoverflow371011.exp_kappa_prefactor_sharp"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Proves Phi(kappa) >= (1 / 8) * exp(c kappa / 2) for all kappa >= 120 for any y-independent prefactor Phi(kappa) in d_TV <= Phi(kappa) * (exp(-c u) + x^(-c))."
+    - source: "Theorem 1.4(2) (paper/mathoverflow_371011.tex); refutation of a kappa-uniform O(exp(-c u) + x^(-c)) bound"
+      lean: "Mathoverflow371011.not_uniform_exp_u"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Disproves existence of absolute constants C, c > 0 with kubiliusTV x y a <= C * (exp(-c u) + x^(-c)) for all kappa >= 1, a, and 2 <= y <= x."
+    - source: "Theorem 1.5(1) (paper/mathoverflow_371011.tex); matching kappa-uniform supercritical lower bound"
+      lean: "Mathoverflow371011.kubiliusTV_ge_tenenbaum_lower"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Proves for every eps in (0, 1) the existence of B >= 1 with kubiliusTV x y (0, ..., kappa - 1) >= (B u_kappa)^(-(1 + eps) u) for u_kappa >= 4 / eps and y >= (B kappa u_kappa)^(8 / eps)."
+    - source: "Theorem 1.5(2) (paper/mathoverflow_371011.tex); odd-length parity discretization lower bound"
+      lean: "Mathoverflow371011.kubiliusTV_odd_ge_inv"
+      module: "Mathoverflow371011"
+      status: "proved"
+      note: "Proves kubiliusTV (2 m + 1) y a >= 1 / (2 (2 m + 1)) for all kappa >= 1, a, m >= 1, and y >= 2."
